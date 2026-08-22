@@ -1,0 +1,15 @@
+#!/bin/bash
+
+INTERFACE="$1"
+
+if [ -z "$INTERFACE" ]; then
+    echo "Usage: $0 <interface>"
+    exit 1
+fi
+
+while true; do
+    sudo ip link set "$INTERFACE" down
+    sudo macchanger -r "$INTERFACE"
+    sudo ip link set "$INTERFACE" up
+    sleep 60
+done
